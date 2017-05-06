@@ -67,7 +67,7 @@ To switch back to CMD mode, toggle pin 8 high and then low again.
 ```
     SF,1                 //partial factory reset
     SS,C0000000          //set server services: Device Info (0x180A) + Battery Level (0x180F)
-    SR,82480000          //central + UART flow control + enable authentication: Keyboard&Display
+    SR,80480000          //central + enable authentication: Keyboard&Display
     //ST,0320,0001,03E8  //Interval 1s, Latency 1, Timeout 10s
     R,1                  //reset
 ``` 
@@ -201,6 +201,9 @@ Conclusion: Too see all devices, the central must be unbonded.  The peripherals 
  * Whoever started the bonding process, the central will display the password, the peripheral will receive the password on its keyboard.
 * If the central has been powered off, bonding will require a passcode again.  Repowering the peripheral doesn't require a new passcode when rebonding.
 * Is bonding information retained on the central if it has gone through a dormant state?
+    * Sometimes bonding is completely lost.
+    * Sometimes passcodes must be exchanged again.
+    * Sometimes bonding just works
 * Remark that unbonding is a local operation.  Even if there's an existing connection, the peer will not be notified that the bonding has been broken.
 * When the central breaks the bond, the peripheral can rebond by executing the "b" command.  A peer passcode needs to be filled in.  The central will get a "Bonded" message on the UART.  The peripheral will not be notified at all.  After sending the passcode, it should check bonding by executing "q,1".
 * When the peripheral breaks the bond, the central can **not** rebond by executing the "b" command. Upon trying to rebond, the connection will be closed.
