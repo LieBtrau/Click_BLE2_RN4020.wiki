@@ -201,9 +201,8 @@ Conclusion: Too see all devices, the central must be unbonded.  The peripherals 
  * Whoever started the bonding process, the central will display the password, the peripheral will receive the password on its keyboard.
 * If the central has been powered off, bonding will require a passcode again.  Repowering the peripheral doesn't require a new passcode when rebonding.
 * Is bonding information retained on the central if it has gone through a dormant state?
-    * Sometimes bonding is completely lost.
-    * Sometimes passcodes must be exchanged again.
-    * Sometimes bonding just works
+    * Yes: go to dormant state after closing connection.
+    * Sometimes making pin 15 high causes the module to do a semi factory reset.  Bonding info is retained, but baudrate is reset to 115200baud.  No way found to reliably reproduce the problem.
 * Remark that unbonding is a local operation.  Even if there's an existing connection, the peer will not be notified that the bonding has been broken.
 * When the central breaks the bond, the peripheral can rebond by executing the "b" command.  A peer passcode needs to be filled in.  The central will get a "Bonded" message on the UART.  The peripheral will not be notified at all.  After sending the passcode, it should check bonding by executing "q,1".
 * When the peripheral breaks the bond, the central can **not** rebond by executing the "b" command. Upon trying to rebond, the connection will be closed.
