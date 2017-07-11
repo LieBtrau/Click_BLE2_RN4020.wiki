@@ -5,5 +5,5 @@
     * TX is 3.3V
     * RX is 220mV.  A 100K (or smaller) is needed to bring RX high.  If R4 is 1Mohm, then 1.9V is over R4.
 * Dormant mode: RST=3V3, SWK=0V, HWK=0V, after entering dormant state : 8.4µA
-    * RX sinks 2µA.  The MCU connected to the RN4020 should bring its TX-pin low, which is annoying.
-    * TX is 0V. Q3 conducts.  MCU pulls TX to 2.63V, which leads to 5µA current consumption.  So the MCU connected to TX should put its lines in HiZ or low when RN4020 is in dormant mode.
+    * RX sinks 2µA.  The MCU connected to the RN4020 should bring its TX-pin low.
+    * TX is 0V. Q3 conducts.  MCU pulls TX to 2.63V, which leads to 5µA current consumption.  So the MCU should put its RX-line in HiZ or low when RN4020 is in dormant mode.
