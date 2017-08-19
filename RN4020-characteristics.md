@@ -208,3 +208,13 @@ Conclusion: Too see all devices, the central must be unbonded.  The peripherals 
 * When the peripheral breaks the bond, the central can **not** rebond by executing the "b" command. Upon trying to rebond, the connection will be closed.
 * When bonded, the "b" command will return "AOK" on central as well as on peripheral.  This however, doesn't ensure bonding.  Execute "b" again! This is the only way to be sure that the current connection is bonded.
 * When there's an existing bond between devices.  When peripheral and central roles are switched upon next connection, then passcodes must be exchanged again when bonding.
+* BLE output during creating a new bond (on peripheral as well as on central)
+```
+Secured
+Bonded
+```
+* BLE output during re-establishing the bond upon reconnection (on peripheral as well as on central)
+```
+Bonded Connected
+Secured
+```
