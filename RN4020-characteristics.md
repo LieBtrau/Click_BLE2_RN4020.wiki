@@ -219,3 +219,4 @@ Bonded Connected
 Secured
 ```
 * The RN4020 can hang during bonding.  Reproduce as follows: Both modules are connected.  The central starts the bonding.  Wait until the central shows the "Peer passcode".  The peripheral will get "Passcode:" and be requested to type the passcode.  Timeout is about 30s.  If the central disconnects during these 30s, the peripheral will hang forever.
+* When features of the central are set not to use authentication and the features of the peripheral are set to use authentication (with keyboard & display), then keyboard & display will be used when the central starts the bonding.
