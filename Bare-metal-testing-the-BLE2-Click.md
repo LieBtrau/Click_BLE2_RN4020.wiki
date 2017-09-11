@@ -10,7 +10,8 @@
     * TX is 0V. Q3 conducts.  MCU pulls TX to 2.63V, which leads to 5µA current consumption.  So the MCU should put its RX-line in HiZ or low when RN4020 is in dormant mode.
 
 # Revision R00.1x
-R4, R7 & D1 removed.  Circuitry for RX pin of RN4020 done as for WAKE_SW and WAKE_HW pins.
+* R4, R7 & D1 removed.  Circuitry for RX pin of RN4020 done as for WAKE_SW and WAKE_HW pins.
+* Adding wire to pin 10 of RN4020, so that connection state can be monitored or be used to wake up main MCU.
 
 ## Current consumption
 * Deep sleep mode: RST=3V3, SWK=0V, HWK=0V, GR=00480000, GB=0, GP=0, not advertizing : 5.7µA - 9.2µA
