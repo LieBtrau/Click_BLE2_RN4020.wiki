@@ -174,6 +174,10 @@ Doing "SHR,001B" on peripheral again: only 5 bytes seem to have been written to 
 ```                                                             
 0011223344000000000000                                                          
 ```
+* When unbonded, central writes data to "encrypted write" characteristic, which is further set as "write without response".  The central will get response "AOK", but there will be no output or change on the peripheral.
+* When bonded, the central will get "AOK" when writing to the above characteristic.
+* When the peripheral and/or the central unbonds during the connection, the central can still write to the "encrypted write" characteristic.  It doesn't matter if the characteristic is set to "write without response" or not.  When, after that, the connection is broken and re-established, the undesired writes to this characteristic fail.
+* Characteristics keep their value after disconnecting.
 * Authentication / encryption:  If you choose both, then none of them will be active.  You have choose between authentication or encryption. See also [RN4020 forum](http://www.microchip.com/forums/m850164.aspx).  Read also the [Guide to Bluetooth Security](http://csrc.nist.gov/publications/nistpubs/800-121-rev1/sp800-121_rev1.pdf) for more in-depth information.
 
 # Scanning for devices: "F"
