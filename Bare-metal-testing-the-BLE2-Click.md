@@ -12,6 +12,7 @@
 # Revision R00.1x
 * R4, R7 & D1 removed.  Circuitry for RX pin of RN4020 done as for WAKE_SW and WAKE_HW pins.
 * Adding wire to pin 10 of RN4020, so that connection state can be monitored or be used to wake up main MCU.
+* There should be a pull-up resistor to keep the RN4020 enabled while the controlling MCU is sleeping.
 
 ## Current consumption
 * Deep sleep mode: RST=3V3, SWK=0V, HWK=0V, GR=00480000, GB=0, GP=0, not advertizing : 5.7µA - 9.2µA
