@@ -12,8 +12,8 @@
 | valid connection in active mode (default params)| | 2.96mA|
 | valid connection in deep sleep (default params)| | 1.16mA |
 | valid connection in deep sleep (1s interval) | | 8u between transmissions |
-| making WAKE_SW low after startup (no pull up on UART_RX) | | 89uA|
-| making WAKE_SW low after startup (with pull up on UART_RX)| | 7uA|
+| making WAKE_SW low after startup (**UART_RX pull down**) | | **2.23mA**|
+| making WAKE_SW low after startup (**UART_RX pull up**)| | **7uA**|
 | after executing "O" command (enter dormant state), SW-pin high  | 3.3uA  |  |
 | after disconnecting SW-pin (needs a 10k pull down)  |  1.1uA |  |
 
